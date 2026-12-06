@@ -356,8 +356,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 <script>
 (function(){
   var el=document.getElementById('hello'),root=document.documentElement;
-  var seen=false;try{seen=sessionStorage.getItem('hello')==='1'}catch(e){}
-  if(seen){el.classList.add('gone');return}
   root.classList.add('hello-lock');
   var word=el.querySelector('span');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -365,8 +363,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   var i=0,t,done=false;
   function show(){var n=word.cloneNode();n.innerHTML=steps[i][0];word.replaceWith(n);word=n;t=setTimeout(next,steps[i][1])}
   function next(){i++;i<steps.length?show():finish()}
-  function finish(){if(done)return;done=true;clearTimeout(t);try{sessionStorage.setItem('hello','1')}catch(e){}
-    el.classList.add('out');root.classList.remove('hello-lock');
+  function finish(){if(done)return;done=true;clearTimeout(t);el.classList.add('out');root.classList.remove('hello-lock');
     setTimeout(function(){el.classList.add('gone')},reduce?350:1550)}
   el.addEventListener('click',finish);
   addEventListener('keydown',function k(){finish();removeEventListener('keydown',k)});
