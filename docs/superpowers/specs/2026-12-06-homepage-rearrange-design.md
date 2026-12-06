@@ -52,3 +52,5 @@ changes ship with this.
 ## Builder's calls (Claude)
 Exact copy trims, results-strip styling (plain figures, no icons/gradients),
 which single result each collapsed role keeps, responsive layout of "How I think".
+- How I think shows **1** latest post, not 2: the blog-from-LinkedIn CLI replaces only one homepage preview, so a second would go stale.
+- Hero chips row removed; its facts moved into the credentials line (location) and Education (IEM).
