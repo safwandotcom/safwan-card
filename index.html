@@ -300,8 +300,8 @@ footer a:hover{color:#fff}
 
 /* ---- Hello preloader ---- */
 .hello{display:none}
-.js .hello{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:#fff;color:var(--ink);cursor:pointer;transition:transform .9s cubic-bezier(.76,0,.24,1)}
-.hello::after{content:"";position:absolute;left:-5%;right:-5%;top:100%;height:12vh;background:#fff;border-radius:0 0 50% 50%;transition:height .9s cubic-bezier(.76,0,.24,1)}
+.js .hello{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:#fff;color:var(--ink);cursor:pointer;transition:transform 1.5s cubic-bezier(.76,0,.24,1)}
+.hello::after{content:"";position:absolute;left:-5%;right:-5%;top:100%;height:12vh;background:#fff;border-radius:0 0 50% 50%;transition:height 1.5s cubic-bezier(.76,0,.24,1)}
 .hello.out{transform:translateY(-100%)}
 .hello.out::after{height:0}
 .hello.gone{display:none}
@@ -361,13 +361,13 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   root.classList.add('hello-lock');
   var word=el.querySelector('span');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var steps=[['Hello<b>!</b>',reduce?700:1100]];
+  var steps=[['Hello<b>!</b>',3000]];
   var i=0,t,done=false;
   function show(){var n=word.cloneNode();n.innerHTML=steps[i][0];word.replaceWith(n);word=n;t=setTimeout(next,steps[i][1])}
   function next(){i++;i<steps.length?show():finish()}
   function finish(){if(done)return;done=true;clearTimeout(t);try{sessionStorage.setItem('hello','1')}catch(e){}
     el.classList.add('out');root.classList.remove('hello-lock');
-    setTimeout(function(){el.classList.add('gone')},reduce?350:950)}
+    setTimeout(function(){el.classList.add('gone')},reduce?350:1550)}
   el.addEventListener('click',finish);
   addEventListener('keydown',function k(){finish();removeEventListener('keydown',k)});
   i=0;word.innerHTML=steps[0][0];t=setTimeout(next,steps[0][1]);
