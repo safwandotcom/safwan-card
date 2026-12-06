@@ -331,6 +331,15 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hello-word span{animation:none}.js .hello{transition:opacity .3s}.hello.out{transform:none;opacity:0}}
 
 /* ---- Podcast ---- */
+.think{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.think-h{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--ink)}
+.think-h h3{font-size:1.05rem}
+.think-h a{font-size:.85rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.think .pod-list{border-top:0}
+.think .pod-h .pod-ic{width:30px;height:30px;padding:6px}
+#podcast{scroll-margin-top:90px}
+@media(max-width:820px){.think{grid-template-columns:1fr}}
+
 .btn-pod{border:1px solid var(--accent);color:var(--accent-ink);background:var(--accent-soft);padding-left:.45rem}
 .btn-pod:hover{background:var(--accent);color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(46,11,252,.7)}
 .pod-ic{width:30px;height:30px;padding:5px;border-radius:999px;background:var(--accent);color:#fff;flex:none;margin-right:.2ch;transition:background .18s,color .18s}
@@ -402,8 +411,8 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
     <nav class="nav" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
       <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
       <a href="blog/index.html">Writing</a>
       <a href="#contact">Contact</a>
       <a class="pod-nav" href="#podcast" aria-label="Listen to me - podcast"><svg class="pod-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="2.4" fill="currentColor" stroke="none"/><path d="M8.1 13.9a5.5 5.5 0 1 1 7.8 0"/><path d="M5.6 16.4a9 9 0 1 1 12.8 0"/><rect x="10.6" y="14" width="2.8" height="7.5" rx="1.4" fill="currentColor" stroke="none"/></svg><span class="pod-tx">Listen to me</span></a>
@@ -535,20 +544,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   </div>
 </section>
 
-<!-- ============ SKILLS ============ -->
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>What I work with</h2></div>
-    <div class="skills reveal">
-      <div class="skrow"><h3>AI &amp; Machine Learning</h3><div class="tags"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>OpenCV</span><span>Hugging Face</span><span>OpenAI</span><span>NumPy</span><span>Pandas</span></div></div>
-      <div class="skrow"><h3>Full-stack web &amp; SaaS</h3><div class="tags"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Tailwind CSS</span><span>PostgreSQL</span><span>Prisma</span><span>Clerk</span><span>Redis</span><span>Socket.IO</span><span>REST APIs</span><span>Recharts</span><span>Multi-tenant SaaS</span></div></div>
-      <div class="skrow"><h3>Data &amp; analytics</h3><div class="tags"><span>SQL</span><span>MongoDB</span><span>Dashboards</span><span>Advanced Excel</span><span>Statistics</span></div></div>
-      <div class="skrow"><h3>Hardware &amp; IoT</h3><div class="tags"><span>Arduino</span><span>ESP32 / 8266</span><span>Raspberry Pi</span><span>C / C++</span><span>Sensors</span></div></div>
-      <div class="skrow"><h3>Working with people</h3><div class="tags"><span>Team leadership</span><span>Hiring &amp; training</span><span>CRM</span><span>Operations</span><span>Public speaking</span><span>Cross-cultural comms</span></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ EDUCATION ============ -->
 <section class="sec" id="education">
   <div class="wrap">
@@ -578,32 +573,31 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   </div>
 </section>
 
-<!-- ============ SCOUTING ============ -->
-<section class="sec" id="scouting">
+<!-- ============ SKILLS ============ -->
+<section class="sec" id="skills">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Beyond the desk</h2></div>
-    <div class="scout reveal">
-      <div>
-        <p class="lede-lg">Thirteen years in Scouting, all the way to <em>Senior Rover Mate</em> - and the <em>President's Scout Award</em>.</p>
-        <p>Scouting across three continents shaped how I work: show up, lead when it counts, and take care of the people around you.</p>
-      </div>
-      <div class="jambs">
-        <div class="jam"><span class="yr">2015</span><span class="jt">World Scout Jamboree - Japan</span></div>
-        <div class="jam"><span class="yr">2019</span><span class="jt">World Scout Jamboree - USA</span></div>
-        <div class="jam"><span class="yr">2011</span><span class="jt">Scouting since - President's Scout</span></div>
-      </div>
+    <div class="sec-head reveal"><h2>What I work with</h2></div>
+    <div class="skills reveal">
+      <div class="skrow"><h3>AI &amp; Machine Learning</h3><div class="tags"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>OpenCV</span><span>Hugging Face</span><span>OpenAI</span><span>NumPy</span><span>Pandas</span></div></div>
+      <div class="skrow"><h3>Full-stack web &amp; SaaS</h3><div class="tags"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Tailwind CSS</span><span>PostgreSQL</span><span>Prisma</span><span>Clerk</span><span>Redis</span><span>Socket.IO</span><span>REST APIs</span><span>Recharts</span><span>Multi-tenant SaaS</span></div></div>
+      <div class="skrow"><h3>Data &amp; analytics</h3><div class="tags"><span>SQL</span><span>MongoDB</span><span>Dashboards</span><span>Advanced Excel</span><span>Statistics</span></div></div>
+      <div class="skrow"><h3>Hardware &amp; IoT</h3><div class="tags"><span>Arduino</span><span>ESP32 / 8266</span><span>Raspberry Pi</span><span>C / C++</span><span>Sensors</span></div></div>
+      <div class="skrow"><h3>Working with people</h3><div class="tags"><span>Team leadership</span><span>Hiring &amp; training</span><span>CRM</span><span>Operations</span><span>Public speaking</span><span>Cross-cultural comms</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ WRITING ============ -->
+<!-- ============ HOW I THINK ============ -->
 <section class="sec" id="writing">
   <div class="wrap">
-    <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none">
-      <h2>Latest writing</h2>
-      <a href="blog/index.html" style="font-size:.85rem;font-weight:600;color:var(--accent);white-space:nowrap">All writing →</a>
+    <div class="sec-head reveal">
+      <h2>How I think</h2>
+      <p class="sec-lede">Notes and conversations on building with AI.</p>
     </div>
-    <div class="reveal" style="border-top:1px solid var(--line)">
+    <div class="think reveal">
+      <div class="think-col">
+        <div class="think-h"><h3>Latest writing</h3><a href="blog/index.html">All writing →</a></div>
+        <div class="think-post">
       <a href="blog/posts/keep-authorization-rules-out-of-route-handlers.html" style="display:block;padding-block:clamp(1.4rem,3vw,1.9rem);border-bottom:1px solid var(--line);transition:background .18s var(--e)" onmouseover="this.style.background='var(--accent-soft)'" onmouseout="this.style.background='transparent'">
         <div style="display:flex;align-items:center;gap:.7rem;font-size:.8rem;color:var(--muted);margin-bottom:.5rem">
           <time datetime="2026-09-23">Sep 23, 2026</time>
@@ -612,19 +606,31 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
         <h3 style="font-size:clamp(1.2rem,1rem + 1vw,1.55rem)">Keep authorization rules out of route handlers</h3>
         <p style="color:var(--ink-2);margin-top:.4rem;max-width:60ch">Every authorization bug I have seen had the same shape. One pure function fixes it.</p>
       </a>
+        </div>
+      </div>
+      <div class="think-col" id="podcast">
+        <div class="think-h"><h3 class="pod-h"><svg class="pod-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="2.4" fill="currentColor" stroke="none"/><path d="M8.1 13.9a5.5 5.5 0 1 1 7.8 0"/><path d="M5.6 16.4a9 9 0 1 1 12.8 0"/><rect x="10.6" y="14" width="2.8" height="7.5" rx="1.4" fill="currentColor" stroke="none"/></svg>Listen to me</h3></div>
+        <div class="pod-list" data-pod-list>
+          <p class="pod-empty">First episode coming soon.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PODCAST ============ -->
-<section class="sec" id="podcast">
+<!-- ============ SCOUTING ============ -->
+<section class="sec" id="scouting">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 class="pod-h"><svg class="pod-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="2.4" fill="currentColor" stroke="none"/><path d="M8.1 13.9a5.5 5.5 0 1 1 7.8 0"/><path d="M5.6 16.4a9 9 0 1 1 12.8 0"/><rect x="10.6" y="14" width="2.8" height="7.5" rx="1.4" fill="currentColor" stroke="none"/></svg>Listen to me</h2>
-      <p class="sec-lede">Conversations and notes on building products, out loud.</p>
-    </div>
-    <div class="pod-list reveal" data-pod-list>
-      <p class="pod-empty">First episode coming soon.</p>
+    <div class="sec-head reveal"><h2>Beyond the desk</h2></div>
+    <div class="scout reveal">
+      <div>
+        <p class="lede-lg">Thirteen years in Scouting, all the way to <em>Senior Rover Mate</em> - and the <em>President's Scout Award</em>.</p>
+      </div>
+      <div class="jambs">
+        <div class="jam"><span class="yr">2015</span><span class="jt">World Scout Jamboree - Japan</span></div>
+        <div class="jam"><span class="yr">2019</span><span class="jt">World Scout Jamboree - USA</span></div>
+        <div class="jam"><span class="yr">2011</span><span class="jt">Scouting since - President's Scout</span></div>
+      </div>
     </div>
   </div>
 </section>
