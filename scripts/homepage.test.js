@@ -62,3 +62,10 @@ test('nav anchors resolve', () => {
 test('vcard save buttons kept', () => {
   assert.ok((html.match(/data-vcard/g) || []).length >= 2);
 });
+
+test('hero claims match the rest of the page', () => {
+  const hero = slice('<section class="hero">', '</section>');
+  assert.ok(!hero.includes('shipping products'), 'unsupported claim');
+  assert.ok(hero.includes('turning tech into results'), 'proof label should mirror About copy');
+  assert.ok(hero.includes('Computer Engineering (AI), UCSI'), 'B.Eng must name UCSI');
+});
