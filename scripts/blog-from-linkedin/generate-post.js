@@ -236,7 +236,6 @@ function buildHomepagePreviewHtml({ title, slug, isoDate, longDate, excerpt, rea
   return `      <a href="blog/posts/${slug}.html" style="display:block;padding-block:clamp(1.4rem,3vw,1.9rem);border-bottom:1px solid var(--line);transition:background .18s var(--e)" onmouseover="this.style.background='var(--accent-soft)'" onmouseout="this.style.background='transparent'">
         <div style="display:flex;align-items:center;gap:.7rem;font-size:.8rem;color:var(--muted);margin-bottom:.5rem">
           <time datetime="${isoDate}">${longDate}</time>
-          <span style="width:3px;height:3px;border-radius:50%;background:var(--line-2)"></span>
           <span>${readingTime} min read</span>
         </div>
         <h3 style="font-size:clamp(1.2rem,1rem + 1vw,1.55rem)">${escapeHtml(title)}</h3>
