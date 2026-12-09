@@ -17,7 +17,7 @@ function slice(startMarker, endMarker) {
 
 test('section order', () => {
   const ids = [...html.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['about', 'experience', 'education', 'skills', 'writing', 'scouting', 'contact']);
+  assert.deepEqual(ids, ['about', 'experience', 'education', 'credentials', 'skills', 'writing', 'scouting', 'contact']);
 });
 
 test('hero facts', () => {
@@ -34,7 +34,7 @@ test('earlier group', () => {
   for (const r of ['Operations Manager', 'Advisor · Deputy Head · Unit Head', 'Campus Ambassador', 'Professional Tourist Guide']) {
     assert.ok(earlier.includes(r), `earlier group missing ${r}`);
   }
-  assert.equal((html.match(/class="xp-item"/g) || []).length, 2);
+  assert.equal((html.match(/class="xp-item[" ]/g) || []).length, 2);
 });
 
 test('podcast inside writing', () => {
