@@ -224,18 +224,14 @@ kbd{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--ink-2);b
 .fact dd{font-weight:600;font-size:.88rem;text-align:right}
 @media(max-width:760px){.about-body{grid-template-columns:1fr}.about-body p{max-width:38ch}}
 
-/* ============ EXPERIENCE (commit graph) ============ */
+/* ============ EXPERIENCE ============ */
 .filters{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid var(--line-2);border-radius:999px;background:#fff}
 .filters button{font-size:.8rem;font-weight:600;color:var(--ink-2);padding:.38rem .85rem;border-radius:999px;transition:background .16s,color .16s}
 .filters button:hover{color:var(--ink)}
 .filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.xp{position:relative;padding-left:2.1rem}
-.xp::before{content:"";position:absolute;left:7px;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--accent),var(--accent) 38%,var(--line-2) 38%)}
+.xp{position:relative}
 .xp-item{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:clamp(.85rem,3.5vw,3rem);padding:1.5rem clamp(1rem,2.5vw,1.6rem);margin-bottom:1rem;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s,box-shadow .25s var(--e)}
 .xp-item:hover{border-color:var(--line-2);box-shadow:0 18px 40px -28px rgba(22,22,31,.35)}
-.xp-item::before{content:"";position:absolute;left:calc(-2.1rem + 1px);top:1.75rem;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
-.xp-item.head::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
-.head-tag{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.68rem;font-weight:500;color:var(--accent-ink);background:var(--accent-soft);border-radius:4px;padding:.12rem .45rem;margin-bottom:.6rem}
 .xp-meta .role{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em;line-height:1.2}
 .xp-meta .co{margin-top:.55rem}
 .xp-meta .co .logo{height:21px}
@@ -250,9 +246,7 @@ kbd{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--ink-2);b
 @media(max-width:700px){.xp-item{grid-template-columns:1fr;gap:.9rem}}
 .xp-earlier{position:relative;margin-top:1.6rem}
 .xp-earlier h3{font-size:.8rem;font-family:var(--body);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-bottom:.7rem}
-.xp-earlier h3::before{content:"";position:absolute;left:calc(-2.1rem + 3px);top:.3rem;width:10px;height:10px;border-radius:50%;background:var(--line-2)}
 .xe{position:relative;display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:.6rem clamp(.85rem,3.5vw,3rem);padding:1rem 0;border-top:1px solid var(--line);align-items:start}
-.xe::before{content:"";position:absolute;left:calc(-2.1rem + 4px);top:1.35rem;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #b9b9c6}
 .xe-meta .role{font-family:var(--display);font-weight:700;font-size:.98rem;line-height:1.2}
 .xe-meta .co{margin-top:.45rem;font-size:.85rem;font-weight:600}
 .xe-meta .co .logo{height:20px}
@@ -605,7 +599,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 
       <div class="xp-item head" data-k="eng">
         <div class="xp-meta">
-          <span class="head-tag">HEAD · current</span>
           <div class="role">AI &amp; Product Engineer</div>
           <div class="co"><img class="logo" src="assets/img/precognise.png" alt="PreCognise" loading="lazy"></div>
           <div class="when">Jun 2026 - Present</div>
