@@ -326,7 +326,6 @@ footer a:hover{color:#fff}
 .hello-word span{display:inline-block;animation:hin .32s var(--e) both}
 .hello-word b{color:var(--accent)}
 @keyframes hin{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.hello-skip{position:absolute;bottom:1.6rem;font-size:.75rem;color:var(--muted);letter-spacing:.02em}
 html.hello-lock,html.hello-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hello-word span{animation:none}.js .hello{transition:opacity .3s}.hello.out{transform:none;opacity:0}}
 
@@ -384,7 +383,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 <!-- ============ HELLO PRELOADER ============ -->
 <div class="hello" id="hello" aria-hidden="true">
   <div class="hello-word"><span>Hello</span></div>
-  <p class="hello-skip">Click to skip</p>
 </div>
 <script>
 (function(){
@@ -392,7 +390,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   root.classList.add('hello-lock');
   var word=el.querySelector('span');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var steps=[['Hello<b>!</b>',3000]];
+  var steps=[['Hello<b>!</b>',2000]];
   var i=0,t,done=false;
   function show(){var n=word.cloneNode();n.innerHTML=steps[i][0];word.replaceWith(n);word=n;t=setTimeout(next,steps[i][1])}
   function next(){i++;i<steps.length?show():finish()}
