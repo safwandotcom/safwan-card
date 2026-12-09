@@ -428,7 +428,7 @@ footer a:hover{color:#fff}
 .pal-in{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
 .pal-in svg{width:18px;height:18px;color:var(--muted);flex:none}
 .pal-in input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;color:var(--ink);background:none}
-.pal-list{max-height:min(380px,55vh);overflow:auto;padding:.4rem}
+.pal-list{position:relative;max-height:min(380px,55vh);overflow:auto;padding:.4rem}
 .pal-g{font-family:var(--mono);font-size:.66rem;color:var(--muted);padding:.55rem .7rem .3rem;text-transform:uppercase;letter-spacing:.04em}
 .pal-it{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.6rem .7rem;border-radius:9px;font-size:.9rem;color:var(--ink)}
 .pal-it .pi{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--bg-2);border:1px solid var(--line);flex:none;font-family:var(--mono);font-size:.72rem;color:var(--ink-2)}
@@ -489,7 +489,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   function next(){i++;i<steps.length?show():finish()}
   function finish(){if(done)return;done=true;clearTimeout(t);el.classList.add('out');root.classList.remove('hello-lock');
     document.dispatchEvent(new Event('hello:done'));
-    if(location.hash.length>1){var tg=document.getElementById(location.hash.slice(1));if(tg)setTimeout(function(){tg.scrollIntoView()},50)}
+    if(location.hash.length>1){var tg=document.getElementById(location.hash.slice(1));if(tg)setTimeout(function(){scrollTo(0,tg.getBoundingClientRect().top+scrollY-68)},50)}
     setTimeout(function(){el.classList.add('gone')},reduce?350:1550)}
   el.addEventListener('click',finish);
   addEventListener('keydown',function k(){finish();removeEventListener('keydown',k)});
@@ -906,6 +906,9 @@ async function addToContacts(){
 }
 document.querySelectorAll("[data-vcard]").forEach(b=>b.addEventListener("click",addToContacts));
 
+/* scroll only this window - scrollIntoView would also scroll a parent page when embedded (Google Sites) */
+function jumpTo(el){if(!el)return;const top=el.getBoundingClientRect().top+scrollY-68;scrollTo({top:Math.max(0,top),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+
 /* ---------- platform-aware shortcut label ---------- */
 if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.querySelectorAll("[data-mod]").forEach(k=>k.textContent="⌘K");
 
@@ -950,7 +953,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.quer
     const id=a.getAttribute("href").slice(1);
     if(id==="top"){e.preventDefault();scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"",location.pathname);return;}
     const el=document.getElementById(id);if(!el)return;
-    e.preventDefault();el.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#"+id);
+    e.preventDefault();jumpTo(el);history.replaceState(null,"","#"+id);
   });
   let cur=null;
   function spy(){
@@ -984,7 +987,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.quer
 /* ---------- command palette ---------- */
 (function(){
   const pal=document.getElementById("pal"),q=document.getElementById("pal-q"),list=document.getElementById("pal-list");
-  const go=id=>()=>document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
+  const go=id=>()=>jumpTo(document.getElementById(id));
   const copy=()=>{if(!navigator.clipboard){location.href="mailto:"+EMAIL;return;}navigator.clipboard.writeText(EMAIL).then(()=>showToast("Email copied - "+EMAIL),()=>location.href="mailto:"+EMAIL);};
   const items=[
     {g:"Go to",t:"About",k:"ab",a:go("about"),h:"#about"},
@@ -1010,7 +1013,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.quer
     shown.forEach((it,i)=>{if(it.g!==g){g=it.g;html+=`<div class="pal-g" role="presentation">${g}</div>`;}
       html+=`<button type="button" class="pal-it" role="option" id="po${i}" data-i="${i}" tabindex="-1" aria-selected="${i===sel}"><span class="pi" aria-hidden="true">${it.k}</span>${it.t}<span class="ph">${it.h}</span></button>`;});
     list.innerHTML=html;q.setAttribute("aria-activedescendant","po"+sel);
-    const el=list.querySelector('[aria-selected="true"]');el&&el.scrollIntoView({block:"nearest"});
+    const el=list.querySelector('[aria-selected="true"]');if(el){if(el.offsetTop<list.scrollTop)list.scrollTop=el.offsetTop-30;else if(el.offsetTop+el.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=el.offsetTop+el.offsetHeight-list.clientHeight+6;}
   }
   function open(){last=document.activeElement;pal.classList.add("open");q.value="";sel=0;render();setTimeout(()=>q.focus(),10);}
   function close(){pal.classList.remove("open");last&&last.focus&&last.focus();}
