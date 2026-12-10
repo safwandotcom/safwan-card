@@ -40,7 +40,7 @@ test('earlier group', () => {
 test('podcast inside writing', () => {
   const writing = slice('<section class="sec" id="writing">', '</section>');
   assert.ok(writing.includes('id="podcast"'));
-  assert.ok(writing.includes('data-pod-list'));
+  assert.ok(writing.includes('open.spotify.com/embed/episode/'));
   assert.equal((writing.match(/href="blog\/posts\//g) || []).length, 1);
 });
 

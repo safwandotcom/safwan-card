@@ -337,6 +337,11 @@ kbd{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--ink-2);b
 .pod-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);border:0}
 .pod-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:0}
 .pod-rate{border:1px solid var(--line-2);border-radius:999px;padding:.15rem .55rem;font:inherit;font-weight:600;color:var(--ink);background:none;cursor:pointer}
+.pod-spot{display:grid;gap:.8rem;margin-top:.4rem}
+.pod-embed{display:block;border:0;border-radius:12px;background:#f3f3f7;min-height:152px}
+.btn-spotify{justify-self:start;background:#1db954;color:#fff;padding-left:.9rem}
+.btn-spotify:hover{background:#1ed760;transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(29,185,84,.7)}
+.sp-ic{width:18px;height:18px;fill:currentColor;flex:none}
 .pod-empty{padding-block:1.6rem;color:var(--muted);border-bottom:1px solid var(--line)}
 
 /* ============ SCOUTING ============ */
@@ -752,8 +757,10 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
       </div>
       <div class="think-col" id="podcast">
         <div class="think-h"><h3 class="pod-h"><svg class="pod-ic" aria-hidden="true"><use href="#i-pod"/></svg>Listen to me</h3></div>
-        <div class="pod-list" data-pod-list>
-          <p class="pod-empty">First episode coming soon.</p>
+        <div class="pod-spot">
+          <p class="pod-meta">Episode 1 · 3 min 53 s</p>
+          <iframe class="pod-embed" title="Listen to me, Episode 1: Hired for what you can do (Spotify player)" src="https://open.spotify.com/embed/episode/3cMv0x0B5Etb7I6prQWQSO?utm_source=generator" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          <a class="btn btn-spotify" href="https://open.spotify.com/episode/3cMv0x0B5Etb7I6prQWQSO" target="_blank" rel="noopener"><svg class="sp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Listen on Spotify</a>
         </div>
       </div>
     </div>
@@ -960,6 +967,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.quer
     {g:"Go to",t:"Contact",k:"co",a:go("contact"),h:"#contact"},
     {g:"Actions",t:"Copy my email",k:"@",a:copy,h:"clipboard"},
     {g:"Actions",t:"Open LinkedIn profile",k:"in",a:()=>window.open("https://www.linkedin.com/in/safwandotcom","_blank","noopener"),h:"new tab"},
+    {g:"Actions",t:"Listen on Spotify",k:"♪",a:()=>window.open("https://open.spotify.com/episode/3cMv0x0B5Etb7I6prQWQSO","_blank","noopener"),h:"podcast"},
     {g:"Actions",t:"View my CV",k:"cv",a:()=>location.href="cv.html",h:"/cv"},
     {g:"Actions",t:"Save my contact card",k:"+",a:addToContacts,h:".vcf"},
     {g:"Actions",t:"Read all writing",k:"✎",a:()=>location.href="blog/index.html",h:"/blog"},
