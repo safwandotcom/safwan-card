@@ -169,8 +169,6 @@ kbd{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--ink-2);b
 .hero .wrap{position:relative;z-index:1}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(1.75rem,4vw,3.5rem);align-items:center;padding-block:clamp(2.25rem,5vw,4.25rem)}
 .avail{display:inline-flex;align-items:center;gap:.6ch;font-size:.8rem;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:.34rem .85rem;margin-bottom:1.3rem}
-.avail .dot{width:7px;height:7px;border-radius:50%;background:#1fbf6b;box-shadow:0 0 0 0 rgba(31,191,107,.5);animation:beat 2.2s infinite}
-@keyframes beat{0%{box-shadow:0 0 0 0 rgba(31,191,107,.5)}70%,100%{box-shadow:0 0 0 7px rgba(31,191,107,0)}}
 .hero h1{font-size:clamp(2.1rem,1.3rem + 3.6vw,3.6rem);letter-spacing:-.035em;text-wrap:balance;margin-bottom:.9rem}
 .hero-role{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .7rem;font-family:var(--display);font-weight:700;font-size:clamp(1rem,.95rem + .5vw,1.25rem);margin-bottom:1.1rem}
 .hero-role .at{color:var(--muted);font-weight:500;font-family:var(--body)}
@@ -443,7 +441,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .avail .dot{animation:none}
   .hello-word span{animation:none}.js .hello{transition:opacity .3s}.hello.out{transform:none;opacity:0}
   .card,.layer,.dcard{transition:none}
 }
@@ -513,7 +510,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-main reveal">
-        <span class="avail"><span class="dot" aria-hidden="true"></span>Open to AI &amp; ML engineering roles · remote-first</span>
+        <span class="avail">Open to AI &amp; ML engineering roles</span>
         <h1>Mohammed Safwanul Islam</h1>
         <div class="hero-role">
           AI &amp; Product Engineer
