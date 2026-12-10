@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Mohammed Safwanul Islam</title>
+<meta name="description" content="CV of Mohammed Safwanul Islam - AI & Product Engineer at PreCognise. View online or download as PDF.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://safwandotcom.xyz/cv.html">
+<meta name="theme-color" content="#2e0bfc">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..48,700..800&family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16161f;--muted:#6b6b7b;--line-2:#dcdce4;--accent:#2e0bfc;--bg-2:#f3f3f7}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Geist",system-ui,sans-serif;color:var(--ink);background:var(--bg-2);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.bar .in{max-width:900px;margin:0 auto;padding:.8rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.back{font-size:.88rem;color:var(--muted);font-weight:500}
+.back:hover{color:var(--ink)}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:1.05rem;flex:1;min-width:10rem}
+h1 span{color:var(--muted);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:.5ch;font-weight:600;font-size:.88rem;padding:.65rem 1.15rem;border-radius:999px;transition:transform .16s,box-shadow .25s}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(46,11,252,.7)}
+.btn-line{border:1px solid var(--line-2);background:#fff}
+.btn-line:hover{border-color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+#pages canvas{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 18px 40px -24px rgba(22,22,31,.45);margin-bottom:1.4rem}
+.note{text-align:center;color:var(--muted);font-size:.9rem;padding:3rem 1rem}
+.note a{color:var(--accent);font-weight:600}
+@media(max-width:560px){.bar .btn-line{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="back" href="/">← Back</a>
+    <h1>Mohammed Safwanul Islam <span>· CV</span></h1>
+    <a class="btn btn-line" href="assets/Mohammed-Safwanul-Islam-CV.pdf" target="_blank" rel="noopener">Open PDF</a>
+    <a class="btn btn-solid" href="assets/Mohammed-Safwanul-Islam-CV.pdf" download="Mohammed-Safwanul-Islam-CV.pdf"><span aria-hidden="true">↓</span> Download</a>
+  </div>
+</header>
+<main>
+  <div id="pages" aria-label="CV pages"><p class="note" id="status">Loading CV…</p></div>
+</main>
+<script type="module">
+const SRC = "assets/Mohammed-Safwanul-Islam-CV.pdf";
+const box = document.getElementById("pages");
+const fail = () => { box.innerHTML = '<p class="note">The preview could not load here. <a href="' + SRC + '" target="_blank" rel="noopener">Open the CV as PDF</a> instead.</p>'; };
+try {
+  const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument(SRC).promise;
+  box.innerHTML = "";
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  for (let n = 1; n <= doc.numPages; n++) {
+    const page = await doc.getPage(n);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.max(900 / base.width, 1) * dpr;
+    const vp = page.getViewport({ scale });
+    const c = document.createElement("canvas");
+    c.width = vp.width; c.height = vp.height;
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", "CV page " + n + " of " + doc.numPages);
+    box.appendChild(c);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+  }
+} catch (e) { console.error(e); fail(); }
+</script>
+</body>
+</html>

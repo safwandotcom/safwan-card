@@ -188,6 +188,7 @@ kbd{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--ink-2);b
 .btn-li{border:1px solid var(--line-2);color:var(--ink);padding-left:.85rem;background:#fff}
 .btn-cv{border:1px solid var(--line-2);color:var(--ink);background:#fff}
 .btn-cv:hover{border-color:var(--ink);transform:translateY(-2px)}
+.cv-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn-li:hover{border-color:var(--li);color:var(--li);transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(10,102,194,.6)}
 
 /* portrait as a vision-model frame */
@@ -527,8 +528,8 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
         <div class="hero-actions">
           <a class="btn btn-solid" href="#contact">Get in touch</a>
           <a class="btn btn-li" href="https://www.linkedin.com/in/safwandotcom" target="_blank" rel="noopener"><svg class="li-ic" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a>
-          <a class="btn btn-cv" href="assets/Mohammed-Safwanul-Islam-CV.pdf" download="Mohammed-Safwanul-Islam-CV.pdf"><span aria-hidden="true">↓</span> Download CV</a>
           <a class="btn btn-pod" href="#podcast"><svg class="pod-ic" aria-hidden="true"><use href="#i-pod"/></svg>Listen to me</a>
+          <a class="btn btn-cv" href="cv.html"><svg class="cv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>My CV</a>
         </div>
       </div>
       <figure class="cv reveal" id="cv">
@@ -802,7 +803,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
         </div>
         <div class="dcard-btns">
           <button class="btn btn-white" type="button" data-vcard>＋ Save my card</button>
-          <a class="btn btn-white" href="assets/Mohammed-Safwanul-Islam-CV.pdf" download="Mohammed-Safwanul-Islam-CV.pdf">↓ Download CV</a>
+          <a class="btn btn-white" href="cv.html">My CV</a>
           <a class="btn btn-linked" href="https://www.linkedin.com/in/safwandotcom" target="_blank" rel="noopener"><svg class="li-ic" aria-hidden="true"><use href="#i-li"/></svg>Connect</a>
         </div>
       </div>
@@ -959,7 +960,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.quer
     {g:"Go to",t:"Contact",k:"co",a:go("contact"),h:"#contact"},
     {g:"Actions",t:"Copy my email",k:"@",a:copy,h:"clipboard"},
     {g:"Actions",t:"Open LinkedIn profile",k:"in",a:()=>window.open("https://www.linkedin.com/in/safwandotcom","_blank","noopener"),h:"new tab"},
-    {g:"Actions",t:"Download my CV",k:"↓",a:()=>{const a=document.createElement("a");a.href="assets/Mohammed-Safwanul-Islam-CV.pdf";a.download="Mohammed-Safwanul-Islam-CV.pdf";document.body.appendChild(a);a.click();a.remove();},h:".pdf"},
+    {g:"Actions",t:"View my CV",k:"cv",a:()=>location.href="cv.html",h:"/cv"},
     {g:"Actions",t:"Save my contact card",k:"+",a:addToContacts,h:".vcf"},
     {g:"Actions",t:"Read all writing",k:"✎",a:()=>location.href="blog/index.html",h:"/blog"},
   ];
