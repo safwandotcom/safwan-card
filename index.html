@@ -70,7 +70,7 @@
   "author": { "@type": "Person", "name": "Mohammed Safwanul Islam" }
 }
 </script>
-<script>document.documentElement.className='js';</script>
+<script>document.documentElement.className='js';try{if(window.top!==window.self)document.documentElement.classList.add('embedded')}catch(e){document.documentElement.classList.add('embedded')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..48,400..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
@@ -388,6 +388,7 @@ footer a:hover{color:#fff}
 
 /* ============ STATUS BAR ============ */
 .statusbar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-bar);height:28px;display:flex;align-items:center;gap:1.2rem;padding:0 1rem;background:#fff;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:.7rem;color:var(--muted);transform:translateY(100%);transition:transform .4s var(--e)}
+.embedded .statusbar{padding:0 4.75rem}
 .statusbar.show{transform:none}
 .statusbar .sb-r{margin-left:auto;display:flex;gap:1.2rem;align-items:center}
 .statusbar b{color:var(--ink);font-weight:500}
