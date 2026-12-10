@@ -390,8 +390,6 @@ footer a:hover{color:#fff}
 .statusbar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-bar);height:28px;display:flex;align-items:center;gap:1.2rem;padding:0 1rem;background:#fff;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:.7rem;color:var(--muted);transform:translateY(100%);transition:transform .4s var(--e)}
 .statusbar.show{transform:none}
 .statusbar .sb-r{margin-left:auto;display:flex;gap:1.2rem;align-items:center}
-.statusbar .ok{display:inline-flex;align-items:center;gap:.4rem;color:#137a43}
-.statusbar .ok::before{content:"";width:6px;height:6px;border-radius:50%;background:#1fbf6b}
 .statusbar b{color:var(--ink);font-weight:500}
 .statusbar button{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
 .statusbar button:hover{color:var(--accent)}
@@ -824,7 +822,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 
 <!-- ============ STATUS BAR ============ -->
 <div class="statusbar" id="statusbar" aria-hidden="true">
-  <span class="ok">open to roles</span>
   <span>~/safwanul/<b data-sb-sec>home</b></span>
   <div class="sb-r">
     <span>Dhaka <b data-sb-time>--:--</b> GMT+6</span>
