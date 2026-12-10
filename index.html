@@ -186,6 +186,8 @@ kbd{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--ink-2);b
 .btn-solid{background:var(--accent);color:#fff}
 .btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(46,11,252,.7)}
 .btn-li{border:1px solid var(--line-2);color:var(--ink);padding-left:.85rem;background:#fff}
+.btn-cv{border:1px solid var(--line-2);color:var(--ink);background:#fff}
+.btn-cv:hover{border-color:var(--ink);transform:translateY(-2px)}
 .btn-li:hover{border-color:var(--li);color:var(--li);transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(10,102,194,.6)}
 
 /* portrait as a vision-model frame */
@@ -525,6 +527,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
         <div class="hero-actions">
           <a class="btn btn-solid" href="#contact">Get in touch</a>
           <a class="btn btn-li" href="https://www.linkedin.com/in/safwandotcom" target="_blank" rel="noopener"><svg class="li-ic" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a>
+          <a class="btn btn-cv" href="assets/Mohammed-Safwanul-Islam-CV.pdf" download="Mohammed-Safwanul-Islam-CV.pdf"><span aria-hidden="true">↓</span> Download CV</a>
           <a class="btn btn-pod" href="#podcast"><svg class="pod-ic" aria-hidden="true"><use href="#i-pod"/></svg>Listen to me</a>
         </div>
       </div>
@@ -799,6 +802,7 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
         </div>
         <div class="dcard-btns">
           <button class="btn btn-white" type="button" data-vcard>＋ Save my card</button>
+          <a class="btn btn-white" href="assets/Mohammed-Safwanul-Islam-CV.pdf" download="Mohammed-Safwanul-Islam-CV.pdf">↓ Download CV</a>
           <a class="btn btn-linked" href="https://www.linkedin.com/in/safwandotcom" target="_blank" rel="noopener"><svg class="li-ic" aria-hidden="true"><use href="#i-li"/></svg>Connect</a>
         </div>
       </div>
@@ -815,7 +819,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 <footer>
   <div class="wrap">
     <span>© 2026 Mohammed Safwanul Islam · Dhaka, Bangladesh</span>
-    <span>Hand-coded HTML, CSS &amp; JavaScript - no templates, no frameworks · <a href="https://precognise.co" target="_blank" rel="noopener">precognise.co</a></span>
   </div>
 </footer>
 
@@ -956,6 +959,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))document.quer
     {g:"Go to",t:"Contact",k:"co",a:go("contact"),h:"#contact"},
     {g:"Actions",t:"Copy my email",k:"@",a:copy,h:"clipboard"},
     {g:"Actions",t:"Open LinkedIn profile",k:"in",a:()=>window.open("https://www.linkedin.com/in/safwandotcom","_blank","noopener"),h:"new tab"},
+    {g:"Actions",t:"Download my CV",k:"↓",a:()=>{const a=document.createElement("a");a.href="assets/Mohammed-Safwanul-Islam-CV.pdf";a.download="Mohammed-Safwanul-Islam-CV.pdf";document.body.appendChild(a);a.click();a.remove();},h:".pdf"},
     {g:"Actions",t:"Save my contact card",k:"+",a:addToContacts,h:".vcf"},
     {g:"Actions",t:"Read all writing",k:"✎",a:()=>location.href="blog/index.html",h:"/blog"},
   ];
