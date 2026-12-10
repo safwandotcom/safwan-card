@@ -463,7 +463,6 @@ html.hello-lock,html.hello-lock body{overflow:hidden}
 <script>
 (function(){
   var el=document.getElementById('hello'),root=document.documentElement;
-  if(root.classList.contains('embedded')){el.classList.add('gone');return;}
   root.classList.add('hello-lock');
   var word=el.querySelector('span');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
